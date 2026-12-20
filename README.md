@@ -183,7 +183,11 @@ GE parenthetical values are SDs across ten runs. GE is the most accurate standar
 
 ### Statistical tests
 
-One-step comparisons use Diebold–Mariano tests with squared-error loss. Ten-year comparisons use Harvey-corrected DM tests on APE differentials with HAC autocovariances through lag 9, plus a 5,000-resample origin-block bootstrap. ADF and KPSS guide differencing; Ljung–Box tests ARIMA residuals; Bai–Perron tests growth-rate breaks. Household, industry, and total series show a break after 1997; commercial-public does not.
+One-step comparisons use Diebold–Mariano tests with squared-error loss:
+
+$$\mathrm{DM}=\frac{\bar d}{\sqrt{\hat\sigma^2_{\mathrm{HAC}}/n}},\qquad d_i=\left(y_i-\hat y^{A}_i\right)^2-\left(y_i-\hat y^{B}_i\right)^2$$
+
+Ten-year comparisons use the Harvey small-sample correction and HAC autocovariances through lag 9. Path losses are per-forecast APE differentials, with a 5,000-resample origin-block bootstrap for the pooled contrast. ADF and KPSS guide differencing; Ljung–Box tests ARIMA residuals; Bai–Perron tests growth-rate breaks. Household, industry, and total series show a break after 1997; commercial-public does not.
 
 ### Result workbooks
 
