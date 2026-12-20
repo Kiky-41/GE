@@ -52,15 +52,13 @@ $$\mathrm{MAE}=\frac{1}{n}\sum_{i=1}^{n}\left|y_i-\hat y_i\right|,\qquad \mathrm
 
 $$\mathrm{sMAPE}=\frac{100}{n}\sum_{i=1}^{n}\frac{2\left|y_i-\hat y_i\right|}{\left|y_i\right|+\left|\hat y_i\right|},\qquad \mathrm{MASE}=\frac{\mathrm{MAE}}{q}$$
 
-where $q$ is the one-step naive in-sample MAE over the training window. The grammar productions are:
+where $q$ is the one-step naive in-sample MAE over the training window. The grammar productions are
 
-| Rule | Production |
-|---|---|
-| $P_1$ | $\langle expr\rangle ::= \langle expr\rangle\langle op\rangle\langle expr\rangle \mid \langle pre\rangle(\langle expr\rangle) \mid \langle var\rangle \mid \langle var\rangle \mid \langle const\rangle$ |
-| $P_2$ | $\langle op\rangle ::= + \mid - \mid \times \mid /$ |
-| $P_3$ | $\langle pre\rangle ::= \sin \mid \cos \mid \tan \mid \exp$ |
-| $P_4$ | $\langle var\rangle ::= r_1 \mid r_2 \mid r_3 \mid r_4 \mid r_5$ |
-| $P_5$ | $\langle const\rangle ::= 0.01 \mid 0.02 \mid 0.03 \mid 0.05 \mid 0.10 \mid 0.50 \mid 0.90$ |
+$$\langle expr\rangle ::= \langle expr\rangle\langle op\rangle\langle expr\rangle \mid \langle pre\rangle(\langle expr\rangle) \mid \langle var\rangle \mid \langle const\rangle$$
+
+$$\langle op\rangle ::= + \mid - \mid \times \mid /,\qquad \langle pre\rangle ::= \sin \mid \cos \mid \tan \mid \exp$$
+
+$$\langle var\rangle ::= r_1 \mid r_2 \mid r_3 \mid r_4 \mid r_5,\qquad \langle const\rangle ::= 0.01 \mid 0.02 \mid 0.03 \mid 0.05 \mid 0.10 \mid 0.50 \mid 0.90$$
 
 ### Implementation note
 
