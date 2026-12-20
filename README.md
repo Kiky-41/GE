@@ -186,7 +186,7 @@ One-step comparisons use Diebold–Mariano tests with squared-error loss, and th
 
 $$\mathrm{DM}=\frac{\bar d}{\sqrt{\hat\sigma^2_{\mathrm{HAC}}/n}},\qquad d_i=\left(y_i-\hat y^{A}_i\right)^2-\left(y_i-\hat y^{B}_i\right)^2$$
 
-Ten-year comparisons use the Harvey small-sample correction and HAC autocovariances through lag 9. Path losses are per-forecast APE differentials, with a 5,000-resample origin-block bootstrap for the pooled contrast. `python/revision_R1_altgrammar_metrics.py` and `python/revision_R2_analysis.py` reproduce the DM and bootstrap comparisons; the ADF, KPSS, Ljung–Box and Bai–Perron diagnostics quoted in the paper are not reproduced by these scripts. ADF and KPSS guide differencing; Ljung–Box tests ARIMA residuals; Bai–Perron tests growth-rate breaks. Household, industry, and total series show a break after 1997; commercial-public does not.
+Ten-year comparisons use the Harvey small-sample correction and HAC autocovariances through lag 9. Path losses are per-forecast APE differentials, with a 5,000-resample origin-block bootstrap for the pooled contrast. `python/revision_R1_altgrammar_metrics.py` and `python/revision_R2_analysis.py` reproduce the DM and bootstrap comparisons. The remaining paper diagnostics are quoted rather than reproduced here: ADF and KPSS guided the differencing order, Ljung–Box tested ARIMA residuals, and Bai–Perron found a growth-rate break after 1997 for household, industry and total but none for commercial-public.
 
 ### Result workbooks
 
