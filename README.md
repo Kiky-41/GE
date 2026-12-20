@@ -182,11 +182,11 @@ GE parenthetical values are SDs across ten runs. GE is the most accurate standar
 
 ### Statistical tests
 
-One-step comparisons use Diebold–Mariano tests with squared-error loss:
+One-step comparisons use Diebold–Mariano tests with squared-error loss, and the same statistic is reused on path losses:
 
 $$\mathrm{DM}=\frac{\bar d}{\sqrt{\hat\sigma^2_{\mathrm{HAC}}/n}},\qquad d_i=\left(y_i-\hat y^{A}_i\right)^2-\left(y_i-\hat y^{B}_i\right)^2$$
 
-Ten-year comparisons use the Harvey small-sample correction and HAC autocovariances through lag 9. Path losses are per-forecast APE differentials, with a 5,000-resample origin-block bootstrap for the pooled contrast. ADF and KPSS guide differencing; Ljung–Box tests ARIMA residuals; Bai–Perron tests growth-rate breaks. Household, industry, and total series show a break after 1997; commercial-public does not.
+Ten-year comparisons use the Harvey small-sample correction and HAC autocovariances through lag 9. Path losses are per-forecast APE differentials, with a 5,000-resample origin-block bootstrap for the pooled contrast. `python/revision_R1_altgrammar_metrics.py` and `python/revision_R2_analysis.py` reproduce the DM and bootstrap comparisons; the ADF, KPSS, Ljung–Box and Bai–Perron diagnostics quoted in the paper are not reproduced by these scripts. ADF and KPSS guide differencing; Ljung–Box tests ARIMA residuals; Bai–Perron tests growth-rate breaks. Household, industry, and total series show a break after 1997; commercial-public does not.
 
 ### Result workbooks
 
@@ -194,11 +194,11 @@ Raw outputs (`rolling_forecasts.csv`, path tests, bootstrap draws, projection ba
 
 ## Requirements
 
-Python 3.11: `numpy`, `pandas`, `scipy`, `matplotlib`, `openpyxl`, `python-docx`. R 4.6: `gramEvol`, `forecast`, `readxl`, `parallel`, `tseries`, `strucchange`.
+Python 3.11: `numpy`, `pandas`, `scipy`, plus `openpyxl` to read the `.xlsx` workbook. R 4.6: `gramEvol`, `forecast`, `readxl`, `parallel`.
 
 ```bash
 python -m pip install -r requirements.txt
-Rscript -e 'install.packages(c("gramEvol", "forecast", "readxl", "parallel", "tseries", "strucchange"))'
+Rscript -e 'install.packages(c("gramEvol", "forecast", "readxl", "parallel"))'
 
 Rscript R/revision_R1_grammars.R data/history.xlsx outputs
 python python/promote_growth_GE.py --data data/history.xlsx --outputs outputs
