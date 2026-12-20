@@ -148,7 +148,7 @@ Averaged over the four series:
 | Drift | 14.08 |
 | GP-mean | 15.81 |
 
-Pooled GE–ARIMA mean APE differential was −0.127 percentage points: Harvey-corrected DM = −0.122, `p = 0.903`, origin-block bootstrap 95% interval `[−1.616, 1.306]`. GE beat ARIMA for total consumption (`p = 0.044`) while ARIMA beat GE for commercial-public (`p < 0.001`). Pooled GE beat drift (`p = 0.005`) and GP-mean (`p < 0.001`), but not ETS (`p = 0.177`), GP-r3 (`p = 0.131`), or GP-r5 (`p = 0.397`).
+Pooled GE–ARIMA mean APE differential was −0.13 percentage points: Harvey-corrected DM = −0.12, `p = 0.903`, origin-block bootstrap 95% interval `[−1.62, 1.31]`. GE beat ARIMA for total consumption (`p = 0.044`) while ARIMA beat GE for commercial-public (`p < 0.001`). Pooled GE beat drift (`p = 0.005`) and GP-mean (`p < 0.001`), but not ETS (`p = 0.177`), GP-r3 (`p = 0.131`), or GP-r5 (`p = 0.397`).
 
 ### Projection to 2050
 
@@ -173,13 +173,14 @@ MAPE (%):
 | GP-r5 | 2.37 | 6.97 | 9.99 | 3.05 | 5.59 |
 | GP-r3 | 7.48 | 13.17 | 11.69 | 4.11 | 9.11 |
 | GP-mean | 18.91 | 3.74 | 2.83 | 6.65 | 8.03 |
+| GP-r1 | 14.91 | 34.33 | 34.89 | 16.73 | 25.22 |
 | ARIMA | 8.58 | 12.18 | 15.34 | 7.04 | 10.79 |
 | ETS | 4.22 | 8.77 | 22.29 | 6.46 | 10.43 |
 | Drift | 2.06 | 12.18 | 12.76 | 7.60 | 8.65 |
 | Naive | 9.03 | 18.64 | 19.51 | 14.80 | 15.50 |
 | Linear | 11.40 | 8.19 | 12.80 | 10.86 | 10.81 |
 
-GE parenthetical values are SDs across ten runs. GE is the most accurate standard benchmark for total and industry consumption, but the four-series average places it last of the nine models, driven by the commercial-public failure (34.25%).
+GE parenthetical values are SDs across ten runs. GE is the most accurate standard benchmark for total consumption and ranks third for industry, but its four-series average (14.65%) is last among the seven models the manuscript ranks and eighth of the ten listed, ahead of only the naive forecast (15.50%) and persistence r1 (25.22%); the average is driven by the commercial-public failure (34.25%).
 
 ### Statistical tests
 
