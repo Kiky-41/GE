@@ -1,4 +1,4 @@
-# GE-Energy-Forecasting
+# GE
 
 Code accompanying **“Grammatical Evolution for Short- and Long-Term Electricity Consumption Forecasting in Indonesia”**.
 
