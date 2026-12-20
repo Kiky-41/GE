@@ -1,28 +1,40 @@
 cff-version: 1.2.0
-message: If you use this software, please cite it as below.
-title: GE-Energy-Forecasting
-authors:
-  - given-names: Jangkung
-    family-names: Raharjo
-  - given-names: Suyanto
-    family-names: Suyanto
-  - given-names: Inung
-    family-names: Wijayanto
-  - given-names: Rifki Rahman Nur
-    family-names: Ikhsan
-  - given-names: Jaspar
-    family-names: Hasudungan
-  - given-names: Ardiansyah
-    family-names: Ramadhan
-date-released: 2026-12-20
+message: "If you use this code or results, you must cite paper below (CC BY 4.0 attribution requirement)."
+title: "Grammatical Evolution for Short- and Long-Term Electricity Consumption Forecasting in Indonesia"
+type: software
 license: CC-BY-4.0
+repository-code: "https://github.com/Kiky-41/GE-Energy-Forecasting"
 version: "1.0.0"
-status: accepted
-doi: ""
-abstract: Code accompanying "Grammatical Evolution Short- and Long-Term Electricity Consumption Forecasting in Indonesia", accepted by IJTech. Contains canonical computational scripts for growth-rate grammatical evolution, rolling-origin evaluation, post-1997 sensitivity analysis, 2021–2025 holdout evaluation, Diebold–Mariano tests, and long-term projections to 2050. No input datasets or result files included.
-keywords:
-  - grammatical evolution
-  - electricity consumption forecasting
-  - Indonesia
-  - rolling-origin evaluation
-  - symbolic regression
+date-released: 2026-12-20
+authors:
+  - family-names: "Raharjo"
+    given-names: "Jangkung"
+  - family-names: "Suyanto"
+    given-names: "Suyanto"
+  - family-names: "Wijayanto"
+    given-names: "Inung"
+  - family-names: "Ikhsan"
+    given-names: "Rifki Rahman Nur"
+  - family-names: "Hasudungan"
+    given-names: "Jaspar"
+  - family-names: "Ramadhan"
+    given-names: "Ardiansyah"
+preferred-citation:
+  type: article
+  title: "Grammatical Evolution for Short- and Long-Term Electricity Consumption Forecasting in Indonesia"
+  authors:
+    - family-names: "Raharjo"
+      given-names: "Jangkung"
+    - family-names: "Suyanto"
+      given-names: "Suyanto"
+    - family-names: "Wijayanto"
+      given-names: "Inung"
+    - family-names: "Ikhsan"
+      given-names: "Rifki Rahman Nur"
+    - family-names: "Hasudungan"
+      given-names: "Jaspar"
+    - family-names: "Ramadhan"
+      given-names: "Ardiansyah"
+  journal: "International Journal of Technology (IJTech)"
+  year: 2026
+  notes: "Accepted 7 December 2026 (manuscript R4-EECE-8694). Volume, issue, pages, and DOI not yet assigned."
