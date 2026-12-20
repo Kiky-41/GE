@@ -22,27 +22,45 @@ GE settings: population 200; 150 generations; rank-based selection; single-point
 
 ### Notation
 
-Grammar is `G = (N, T, S, P)`, where `N` is non-terminals, `T` terminals, `S` start symbol, and `P` production rules. A codon selects a production by modulo mapping.
+Grammar is $G=(N,T,S,P)$: non-terminals $N$, terminals $T$, start symbol $S$, productions $P$. A codon selects a production by modulo mapping. GE evolves the annual growth rate, and the level is rebuilt recursively:
 
-```text
-g(t) = f(r1, r2, r3, r4, r5)
-rk   = y(t-k) / y(t-k-1) - 1
-ŷ(t) = y(t-1) [1 + g(t)]
-F(e) = MAPE_train(e) + λ C(e),  λ = 0.05
-```
+$$g(t)=f\left(r_1,\dots,r_5\right),\qquad r_k=\frac{y(t-k)}{y(t-k-1)}-1$$
 
-`C(e)` counts expression symbols. Non-finite expressions receive high cost. Multi-step forecasts append each predicted level and recompute growth features.
+$$\hat y(t)=y(t-1)\left[1+g(t)\right]$$
 
-```text
-APE   = 100 |y - ŷ| / y
-MAPE  = mean(APE)
-MAE   = mean(|y - ŷ|)
-RMSE  = sqrt(mean((y - ŷ)²))
-sMAPE = 100 mean(2|y - ŷ| / (|y| + |ŷ|))
-MASE  = MAE / q
-```
+$$\hat y(T+h)=\hat y(T+h-1)\left[1+g(T+h)\right]$$
 
-`q` is one-step naive in-sample MAE over the training window.
+Fitness is one-step training MAPE plus a parsimony penalty:
+
+$$F(e)=\mathrm{MAPE}_{\mathrm{train}}(e)+\lambda C(e),\qquad \lambda=0.05$$
+
+| Symbol | Meaning |
+|---|---|
+| $y(t)$ | observed annual consumption (GWh) |
+| $\hat y(t)$ | forecast consumption (GWh) |
+| $g(t)$ | evolved annual growth rate |
+| $r_1,\dots,r_5$ | lagged growth rates used as terminals |
+| $e$ | evolved expression |
+| $C(e)$ | symbol count of $e$ |
+| $\lambda$ | complexity penalty per symbol |
+
+Non-finite expressions receive a high cost. Accuracy measures over $n$ forecasts:
+
+$$\mathrm{APE}_i=100\frac{\left|y_i-\hat y_i\right|}{y_i},\qquad \mathrm{MAPE}=\frac{1}{n}\sum_{i=1}^{n}\mathrm{APE}_i$$
+
+$$\mathrm{MAE}=\frac{1}{n}\sum_{i=1}^{n}\left|y_i-\hat y_i\right|,\qquad \mathrm{RMSE}=\sqrt{\frac{1}{n}\sum_{i=1}^{n}\left(y_i-\hat y_i\right)^2}$$
+
+$$\mathrm{sMAPE}=\frac{100}{n}\sum_{i=1}^{n}\frac{2\left|y_i-\hat y_i\right|}{\left|y_i\right|+\left|\hat y_i\right|},\qquad \mathrm{MASE}=\frac{\mathrm{MAE}}{q}$$
+
+where $q$ is the one-step naive in-sample MAE over the training window. The grammar productions are:
+
+| Rule | Production |
+|---|---|
+| $P_1$ | $\langle expr\rangle ::= \langle expr\rangle\langle op\rangle\langle expr\rangle \mid \langle pre\rangle(\langle expr\rangle) \mid \langle var\rangle \mid \langle var\rangle \mid \langle const\rangle$ |
+| $P_2$ | $\langle op\rangle ::= + \mid - \mid \times \mid /$ |
+| $P_3$ | $\langle pre\rangle ::= \sin \mid \cos \mid \tan \mid \exp$ |
+| $P_4$ | $\langle var\rangle ::= r_1 \mid r_2 \mid r_3 \mid r_4 \mid r_5$ |
+| $P_5$ | $\langle const\rangle ::= 0.01 \mid 0.02 \mid 0.03 \mid 0.05 \mid 0.10 \mid 0.50 \mid 0.90$ |
 
 ### Implementation note
 
