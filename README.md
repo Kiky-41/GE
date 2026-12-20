@@ -179,7 +179,7 @@ MAPE (%):
 | Naive | 9.03 | 18.64 | 19.51 | 14.80 | 15.50 |
 | Linear | 11.40 | 8.19 | 12.80 | 10.86 | 10.81 |
 
-GE parenthetical values are SDs across ten runs. GE is the most accurate standard benchmark for total consumption and ranks behind GP-r5 and GP-r3 overall; the average is dominated by the commercial-public failure.
+GE parenthetical values are SDs across ten runs. GE is the most accurate standard benchmark for total and industry consumption, but the four-series average places it last of the nine models, driven by the commercial-public failure (34.25%).
 
 ### Statistical tests
 
