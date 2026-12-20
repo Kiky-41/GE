@@ -1,0 +1,6 @@
+outputs/
+__pycache__/
+*.pyc
+*.csv
+Rplots.pdf
+.DS_Store

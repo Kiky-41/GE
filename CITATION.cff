@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it as below.
+title: GE-Energy-Forecasting
+authors:
+  - given-names: Jangkung
+    family-names: Raharjo
+  - given-names: Suyanto
+    family-names: Suyanto
+  - given-names: Inung
+    family-names: Wijayanto
+  - given-names: Rifki Rahman Nur
+    family-names: Ikhsan
+  - given-names: Jaspar
+    family-names: Hasudungan
+  - given-names: Ardiansyah
+    family-names: Ramadhan
+date-released: 2026-12-20
+license: CC-BY-4.0
+version: "1.0.0"
+status: accepted
+doi: ""
+abstract: Code accompanying "Grammatical Evolution Short- and Long-Term Electricity Consumption Forecasting in Indonesia", accepted by IJTech. Contains canonical computational scripts for growth-rate grammatical evolution, rolling-origin evaluation, post-1997 sensitivity analysis, 2021–2025 holdout evaluation, Diebold–Mariano tests, and long-term projections to 2050. No input datasets or result files included.
+keywords:
+  - grammatical evolution
+  - electricity consumption forecasting
+  - Indonesia
+  - rolling-origin evaluation
+  - symbolic regression
